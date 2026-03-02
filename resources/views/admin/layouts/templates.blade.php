@@ -24,6 +24,10 @@
 
     </div>
 </div>
-    <script src="/vendor/bootstrap/js/css/bootstrap.bundle.main.js"></script>
+
+<script src="/vendor/bootstrap/js/bootstrap.bundle.js"></script>
+
+<script src="/js/jquery-4.0.0.min.js"></script>
+@yield('script')
 </body>
 </html>

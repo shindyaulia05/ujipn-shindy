@@ -40,7 +40,7 @@
                     <td>{{ $sis->jurusan }}</td>
                     <td class="text-center">
                         <a href="/admin/siswa/edit/{{ $sis->id }}" class="btn btn-sm btn-info m-0 me-2" style="box-shadow: none !Important">
-                        <i class="fas fa-edit"></i>Edit
+                        <i class="fas fa-edit"></i> Edit
                         </a>
                         <a href="/admin/siswa/delete/{{ $sis->id }}" class="btn btn-sm btn-danger m-0 @if ($sis->aspirasi->count() > 0) disabled @endif" style="box-shadow: none !Important" onclick="return confirm('Yakin data siswa ini akan dihapus?')">
                         <i class="fas fa-trash"></i> Hapus

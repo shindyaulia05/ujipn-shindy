@@ -1,121 +1,142 @@
 <?php
 
-namespace App\Http\Controllers\Admin;
+namespace Database\Seeders;
 
-use App\Http\Controllers\Controller;
+use App\Models\Aspirasi;
+use App\Models\Kategori;
+use App\Models\User;
 use App\Models\Siswa;
-use App\Services\UserSiswaService;
-use Illuminate\Http\Request;
+use Illuminate\Database\Seeder;
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 
-class SiswaController extends Controller
+class DatabaseSeeder extends Seeder
 {
-    public function __construct(
-        private UserSiswaService $service
-    ) {}
+    use WithoutModelEvents;
 
-    public function index()
+    /**
+     * Seed the application's database.
+     */
+    public function run(): void
     {
-        $data = [
-            'title' => 'Data Siswa',
-            'siswa' => Siswa::all(),
+        $dataUser = [
+            [
+                'nama' => 'Shindy Aulia, S.Kom',
+                'username' => 'shindyaulia',
+                'email' => 'shindyaulia@gmail.com',
+                'jabatan' => 'Waka Sarpras',
+                'password' => bcrypt('admin'),
+                'role' => 'admin'
+            ],
+            [
+                'nama' => 'Aulia Pratiwi',
+                'username' => 'user-12345678',
+                'email' => 'auliapratiwi@gmail.com',
+                'jabatan' => '',
+                'password' => bcrypt('123456'),
+                'role' => 'siswa'
+            ],
+            [
+                'nama' => 'Ayu Tingting',
+                'username' => 'user-12345679',
+                'email' => 'ayutingting@gmail.com',
+                'jabatan' => '',
+                'password' => bcrypt('123456'),
+                'role' => 'siswa'
+            ],
         ];
 
-        return view('admin.data-siswa', $data);
-    }
-
-    public function create()
-    {
-        $data = [
-            'title' => 'Data Siswa',
-        ];
-
-        return view('admin.form-siswa', $data);
-    }
-
-    public function edit(Siswa $siswa)
-    {
-        $data = [
-            'title' => 'Data Siswa',
-            'siswa' => $siswa,
-        ];
-
-        return view('admin.form-edit-siswa', $data);
-    }
-
-    public function store(Request $request)
-    {
-        $validatedData = $request->validate([
-            'nama' => 'required',
-            'email' => 'required|email|unique:users,email',
-            'nis' => 'required|Integer|unique:siswa,nis',
-            'kelas' => 'required',
-            'jurusan' => 'required',
-        ], [
-            'nama' =>'Nama siswa harus diisi',
-            'email.required' => 'Alamat email harus diisi',
-            'email.email' => 'Penulisan email harus benar (menggunakan @)!',
-            'email.unique' => 'Alamat email sudah digunakan di dalam database',
-            'nis.required' => 'NIS harus diisi',
-            'nis.integer' => 'NIS harus berupa angka (tidak boleh huruf)!',
-            'nis.unique' => 'NIS sudah digunakan di dala database!',
-            'kelas' => 'Kelas harus dipilih',
-            'jurusan' => 'Jurusan harus dipilih',
-        ]);
-
-        try {
-            $this->service->create($validatedData);
-            return redirect()->route('admin.siswa')->with('success', 'Data siswa berhasil ditambahkan ke dalam database.');
-        } catch (\Throwable $th) {
-            return redirect()->route('admin.siswa')->with('error', 'Gagal menambahkan data siswa!');
+        foreach ($dataUser as $user) {
+            User::create($user);
         }
-    }
 
-    public function update(Request $request)
-    {
-        $id = $request->id; //mendapatkan id siswa
-        $siswa = Siswa::find($id); //
-        $user_id = $siswa->user_id;
-
-        $validatedData = $request->validate([
-            'nama' => 'required',
-            'email' => 'required|email|unique:users,email,' . $user_id,
-            'username' => 'required|max:20|unique:users,username,' . $user_id,
-            'nis' => 'required|Integer|unique:siswa,nis,' . $id,
-            'kelas' => 'required',
-            'jurusan' => 'required',
-        ], [
-            'nama' =>'Nama siswa harus diisi',
-            'email.required' => 'Alamat email harus diisi',
-            'email.email' => 'Penulisan email harus benar (menggunakan @)!',
-            'email.unique' => 'Alamat email sudah digunakan di dalam database',
-            'usermane.required' => 'Username harus diisi',
-            'username.max' => 'Username maksimal 20 karakter!',
-            'usernmae.unique' => 'Username sudah digunakan di dalam database',
-            'nis.required' => 'NIS harus diisi',
-            'nis.integer' => 'NIS harus berupa angka (tidak boleh huruf)!',
-            'nis.unique' => 'NIS sudah digunakan di dala database!',
-            'kelas' => 'Kelas harus dipilih',
-            'jurusan' => 'Jurusan harus dipilih',
-        ]);
-
-        $validatedData['id'] = $id;
-        dd($validatedData);
-
-        try {
-            $this->service->edit($validatedData);
-            return redirect()->route('admin.siswa')->with('success', 'Data siswa berhasil di-update di dalam database.');
-        } catch (\Throwable $th) {
-            return redirect()->route('admin.siswa')->with('error', 'Gagal meng-update data siswa!');
+        $dataSiswa = [
+            [
+                'user_id' => 2,
+                'nis' => '12345678',
+                'kelas' => '12 RPL',
+                'jurusan' => 'PPLG'
+            ],
+            [
+                'user_id' => 3,
+                'nis' => '12345679',
+                'kelas' => '12 RPL',
+                'jurusan' => 'PPLG'
+            ],
+        ];
+        foreach ($dataSiswa as $siswa) {
+            Siswa::create($siswa);
         }
-    }
 
-    public function delete(Siswa $siswa)
-    {
-        try {
-            $this->service->delete($siswa);
-            return redirect()->route('admin.siswa')->with('success', 'Data siswa berhasil ditambahkan ke dalam database.');
-        } catch (\Throwable $th) {
-            return redirect()->route('admin.siswa')->with('error', 'Gagal menghapus data siswa!');
+        $dataKategori = [
+            [
+                'nama_kategori' => 'Ruang Kelas',
+                'deskripsi' => 'Sarana dan prasarana ruang kelas siswa'
+            ],
+            [
+                'nama_kategori' => 'Toilet',
+                'deskripsi' => 'Sarana dan prasarana kamar mandi/toilet siswa'
+            ],
+            [
+                'nama_kategori' => 'Sekolah',
+                'deskripsi' => 'Sarana dan prasarana sekolah'
+            ],
+            [
+                'nama_kategori' => 'Laboratorium Komputer',
+                'deskripsi' => 'Sarana dan prasarana laboratorium komputer sekolah'
+            ],
+        ];
+
+        foreach ($dataKategori as $kategori) {
+            Kategori::create($kategori);
+        }
+
+        $dataAspirasi = [
+            [
+                'siswa_id' => 1,
+                'kategori_id' => 1,
+                'judul' => 'AC Kurang Dingin',
+                'isi' => 'Mohon di cek, AC di ruang kelas 12 RPL kurang dingin',
+                'status' => 'menunggu',
+            ],
+            [
+                'siswa_id' => 1,
+                'kategori_id' => 1,
+                'judul' => 'Lampu Mati',
+                'isi' => 'Mohon di cek, lampu di ruang kelas 12 RPL mati',
+                'status' => 'menunggu',
+            ],
+            [
+                'siswa_id' => 1,
+                'kategori_id' => 1,
+                'judul' => 'Bangku Kurang',
+                'isi' => 'Mohon di cek, jumlah bangku tidak sesuai dengan jumlah total siswa di ruang kelas 12 RPL',
+                'status' => 'menunggu',
+            ],
+            [
+                'siswa_id' => 2,
+                'kategori_id' => 2,
+                'judul' => 'Toilet Mampet',
+                'isi' => 'Mohon di cek, toilet perempuan di kamar 2, saluran pembuangannya mampet',
+                'status' => 'menunggu',
+            ],
+            [
+                'siswa_id' => 2,
+                'kategori_id' => 1,
+                'judul' => 'Lampu Mati',
+                'isi' => 'Mohon di cek, lampu mati dongs',
+                'status' => 'menunggu',
+            ],
+            [
+                'siswa_id' => 2,
+                'kategori_id' => 1,
+                'judul' => 'Papan Tulis Rusak',
+                'isi' => 'Mohon di cek, papan tulis sudah pada bolong',
+                'status' => 'menunggu',
+            ],
+        ];
+
+        foreach ($dataAspirasi as $aspirasi) {
+            Aspirasi::create($aspirasi);
         }
     }
 }

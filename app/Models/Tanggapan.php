@@ -9,4 +9,9 @@ class Tanggapan extends Model
 {
     protected $table = 'tanggapan';
     protected $guarded = ['id'];
+
+    public function kategori(): BelongsTo
+    {
+        return $this->belongsTo(Kategori::class);
+    }
 }

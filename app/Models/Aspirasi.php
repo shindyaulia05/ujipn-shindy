@@ -20,6 +20,7 @@ class Aspirasi extends Model
     {
         return $this->belongsTo(Kategori::class);
     }
+    
     public function tanggapan(): HasMany
     {
         return $this->hasMany(Tanggapan::class);

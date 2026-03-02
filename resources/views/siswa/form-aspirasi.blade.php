@@ -1,48 +1,69 @@
 @extends('siswa.layouts.templates')
 
 @section('content')
-  <div class="main-content">
+<div class="main-content min-vh-100">
     <div class="card">
         <h2 class="text-center mb-4">FORM PENGAJUAN ASPIRASI</h2>
-        <P class="lead fst-italic">Isi data di bawah ini dengan benar!</P>
+        <p class="fs-5 fst-italic">Isi data di bawah ini dengan benar!</p>
         <form action="{{ route('siswa.proses-tambah') }}" method="POST">
             @csrf
-            <div class="row mb-3 d-flex align-items-center">
+            <input type="hidden" name="siswa_id" value="{{ auth()->user()->siswa->id }}">
+            <div class="form-group row mb-3 d-flex align-items-center">
                 <label for="nama_siswa" class="col-3">Nama Siswa</label>
                 <div class="col-9">
-                    <input class="form-control" type="text" name="nama_siswa" id=""
-                        value="{{ auth()->user()->nama }}" disabled>
+                    <input class="form-control" type="text" name="nama_siswa" id="" value="{{ auth()->user()->nama }}" disabled>
                 </div>
             </div>
-            <div class="row mb-3 d-flex align-items-center">
+            <div class="form-group row mb-3 d-flex align-items-center">
                 <label for="kelas" class="col-3">Kelas</label>
                 <div class="col-9">
-                    <input class="form-control" type="text" name="kelas" id=""
-                        value="{{ auth()->user()->siswa->kelas }}" disabled>
+                    <input class="form-control" type="text" name="kelas" id="" value="{{ auth()->user()->siswa->kelas }}" disabled>
                 </div>
             </div>
-            <div class="row mb-3 d-flex align-items-center">
+            <div class="form-group row mb-3 d-flex align-items-center">
                 <label for="kategori_id" class="col-3">Kategori</label>
                 <div class="col-9">
-                    <select class="form-control" type="text" name="kelas" id="">
+                    <select class="form-control @error('kategori_id') is-invalid @enderror" name="kategori_id">
                         <option value="">Pilih Kategori</option>
-                        @foreach ($kategori as $item )
+                        @foreach ($kategori as $item)
                             <option value="{{ $item->id }}">{{ $item->nama_kategori }}</option>
                         @endforeach
                     </select>
+                    @error('kategori_id')
+                        <div class="invalid-feedback">
+                            {{ $message }}
+                        </div>
+                    @enderror
                 </div>
             </div>
-            <div class="row mb-3 d-flex align-items-center">
+            <div class="form-group row mb-3 d-flex align-items-center">
+                <label for="judul" class="col-3">judul</label>
+                <div class="col-9">
+                    <input class="form-control @error('judul') is-invalid @enderror" name="judul" type="text" name="judul" id="">
+                    @error('judul')
+                        <div class="invalid-feedback">
+                            {{ $message }}
+                        </div>
+                    @enderror
+                </div>
+            </div>
+
+            <div class="form-group row mb-3 d-flex align-items-center">
                 <label for="isi" class="col-3">Isi Pesan</label>
                 <div class="col-9">
-                    <textarea name="isi" id="" rows="10" class="form-control"></textarea>
+                    <textarea name="isi" id="" rows="10" class="form-control @error('isi') is-invalid @enderror" name="isi"></textarea>
+                     @error('isi')
+                        <div class="invalid-feedback">
+                            {{ $message }}
+                        </div>
+                    @enderror
                 </div>
             </div>
             <div class="d-flex justify-content-between">
                 <button type="submit" class="btn btn-success"><i class="fas fa-save"></i>Proses Ajuan</button>
-                <a href="{{ route('siswa.dashboard') }}" class="btn btn-secondary" class="fas fa-close"><i></i>Cancel</a>
+                <a href="{{ route('siswa.dashboard') }}" class="btn btn-secondary"><i class="fas fa-close"></i>
+                    Cancel</a>
             </div>
         </form>
-    </div>
-  </div>
+</div>
 @endsection

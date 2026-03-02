@@ -42,13 +42,13 @@ class UserSiswaService
                'username' => $data['username'],
             ]);
 
-            $siswa = Siswa::update([
+            $siswa = $siswa->update([
                 'nis' => $data['nis'],
                 'kelas' => $data['kelas'],
                 'jurusan' => $data['jurusan'],
             ]);
 
-            
+
         });
     }
 
